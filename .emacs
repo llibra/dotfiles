@@ -1,4 +1,4 @@
-;;;; .emacs - Initialization code of Emacs
+;;;; .emacs - Initialization code of Emacs -*- lexical-binding: t; -*-
 
 ;;;; Macros
 
