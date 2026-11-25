@@ -181,17 +181,11 @@
 
 ;;;; Mode Line
 
-(use-package nerd-icons :ensure t)
-
-(use-package doom-modeline
-  :after nerd-icons
-  :init (doom-modeline-mode 1)
-  :custom
-  (doom-modeline-minor-modes t)
-  :custom-face
-  ;; cf. https://github.com/seagle0128/doom-modeline/issues/632
-  (doom-modeline-evil-normal-state ((t (:weight normal))))
-  (doom-modeline-evil-insert-state ((t (:weight normal))))
+(use-package moody
+  :config
+  (moody-replace-mode-line-front-space)
+  (moody-replace-mode-line-buffer-identification)
+  (moody-replace-vc-mode)
   :ensure t)
 
 ;;;; Ansi Color
