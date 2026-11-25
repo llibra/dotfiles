@@ -337,6 +337,16 @@
 
   (evil-mode 1))
 
+;;;; Fcitx
+
+(use-package fcitx
+  :ensure t
+  :after evil
+  :custom
+  (fcitx-use-dbus 'fcitx5)
+  :config
+  (fcitx-evil-turn-on))
+
 ;;;; Shackle
 
 (use-package shackle :ensure t
