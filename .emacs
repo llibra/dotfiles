@@ -264,9 +264,9 @@
 
 ;;;; Theme
 
-(use-package apropospriate-theme
+(use-package creamsody-theme
   :config
-  (load-theme 'apropospriate-light t)
+  (load-theme 'creamsody t)
   :ensure t)
 
 ;;;; Shell
