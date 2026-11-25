@@ -179,6 +179,36 @@
 (column-number-mode t)
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
+;;;; Fringe
+
+(define-fringe-bitmap 'continuation-left
+  [0 24 12 6 3 6 12 24 0]
+  nil 8 'center)
+
+(define-fringe-bitmap 'continuation-right
+  [0 24 48 96 192 96 48 24 0]
+  nil 8 'center)
+
+(define-fringe-bitmap 'empty-line
+  [#b10000001
+   #b00000011
+   #b00000110
+   #b00001100
+   #b00011000
+   #b00110000
+   #b01100000
+   #b11000000]
+  nil 8 '(top t))
+
+(dolist (bitmap '(continuation-left continuation-right empty-line))
+  (set-fringe-bitmap-face bitmap 'shadow))
+
+(let ((alist (default-value 'fringe-indicator-alist)))
+  (setf (alist-get 'continuation alist)
+        '(continuation-left continuation-right)
+        (alist-get 'empty-line alist)
+        '(empty-line nil)))
+
 ;;;; Mode Line
 
 (use-package moody
