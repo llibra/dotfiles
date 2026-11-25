@@ -283,18 +283,6 @@
             (lambda ()
               (grep-apply-setting 'grep-use-null-device nil))))
 
-;;;; SKK
-
-(use-package ddskk
-  :bind*
-  (("C-x C-j" . skk-mode))
-  :custom
-  (skk-status-indicator 'minor-mode)
-  :hook
-  (isearch-mode-hook . skk-isearch-mode-setup)
-  (isearch-mode-end-hook . skk-isearch-mode-cleanup)
-  :ensure t)
-
 ;;;; cygwin-mount.el
 
 (require 'cygwin-mount nil t)
