@@ -446,6 +446,30 @@ _C-g_: quit
 
 (use-package magit :ensure t)
 
+;;;; Flymake
+
+(use-package flymake
+  :after nerd-icons
+  :init
+  (setq flymake-inline-diagnostics nil
+        flymake-margin-indicators-string
+        `((error
+           ,(concat " " (nerd-icons-codicon "nf-cod-error"))
+           (:inherit compilation-error :weight normal))
+          (warning
+           ,(concat " " (nerd-icons-codicon "nf-cod-warning"))
+           (:inherit compilation-warning :weight normal))
+          (note
+           ,(concat " " (nerd-icons-codicon "nf-cod-info"))
+           (:inherit compilation-info :weight normal))))
+  :custom
+  (flymake-indicator-type 'margins)
+  (flymake-autoresize-margins nil)
+  :hook
+  (flymake-mode . (lambda ()
+                    (setq-local left-margin-width 3)
+                    (set-window-margins (selected-window) left-margin-width right-margin-width))))
+
 ;;;; C
 
 (add-hook 'c-mode-hook
