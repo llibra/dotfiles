@@ -470,6 +470,19 @@ _C-g_: quit
                     (setq-local left-margin-width 3)
                     (set-window-margins (selected-window) left-margin-width right-margin-width))))
 
+;;;; Eglot
+
+(use-package eglot
+  :after nerd-icons
+  :config
+  (setq eglot-code-action-indications '(eldoc-hint nearby))
+  (setq eglot-code-action-indicator (nerd-icons-codicon "nf-cod-lightbulb"))
+  (set-face-attribute 'eglot-code-action-indicator-face
+                      nil :weight 'normal)
+  (add-hook 'eglot-managed-mode-hook
+            (lambda ()
+              (setq-local left-margin-width 3))))
+
 ;;;; C
 
 (add-hook 'c-mode-hook
@@ -596,8 +609,6 @@ _C-g_: quit
     (add-to-list 'eglot-server-programs
                  '((neocaml-mode neocaml-interface-mode) . ("ocamllsp"))))
   :ensure t)
-
-(use-package eglot :ensure t)
 
 (use-package ocaml-eglot
   :hook
