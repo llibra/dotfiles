@@ -34,6 +34,10 @@
   `(if (getenv "WSL_INTEROP")
        ,then ,else))
 
+(defmacro when-wsl (&rest body)
+  `(if-wsl (progn ,@body)))
+(put 'when-wsl 'lisp-indent-function 0)
+
 (defmacro eval-after-load* (file &rest body)
   `(eval-after-load ,file '(progn ,@body)))
 (put 'eval-after-load* 'lisp-indent-function 1)
@@ -738,6 +742,42 @@ _C-g_: quit
   (gptel-model 'gemini-flash-latest)
   :defer t
   :ensure t)
+
+(when-wsl
+  (defun save-clipboard-image-as-png (file)
+    "Save the clipboard image as a PNG in FILE."
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (let ((coding-system-for-read 'binary)
+            (coding-system-for-write 'binary))
+        (unless
+            (equal 0
+                   (call-process
+                    "powershell.exe" nil '(t nil) nil
+                    "-NoProfile" "-NonInteractive" "-STA" "-Command"
+                    (concat
+                     "$ErrorActionPreference = 'Stop'; "
+                     "$image = Get-Clipboard -Format Image; "
+                     "if ($null -eq $image) { exit 1 }; "
+                     "$png = New-Object System.IO.MemoryStream; "
+                     "$image.Save($png, [System.Drawing.Imaging.ImageFormat]::Png); "
+                     "$png.Position = 0; "
+                     "$output = [Console]::OpenStandardOutput(); "
+                     "$png.CopyTo($output); "
+                     "$output.Flush();")))
+          (error "Could not read an image from the clipboard"))
+        (write-region (point-min) (point-max) file nil 'silent)))))
+
+(use-package agent-shell
+  :ensure t
+  :custom
+  (agent-shell-inhibit-system-sleep nil)
+  :config
+  (evil-define-key 'insert agent-shell-mode-map (kbd "RET") #'newline)
+  (when-wsl
+    (add-to-list 'agent-shell-clipboard-image-handlers
+                 '((:command . "powershell.exe")
+                   (:save . save-clipboard-image-as-png)))))
 
 ;;;; Docker
 
