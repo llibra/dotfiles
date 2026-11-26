@@ -561,17 +561,20 @@ _C-g_: quit
   :hook (after-init . envrc-global-mode)
   :ensure t)
 
-(use-package tuareg
-  :mode (("\\.ocamlinit\\'" . tuareg-mode))
+(use-package neocaml
+  :hook (neocaml-base-mode . neocaml-repl-minor-mode)
+  :config
+  (with-eval-after-load 'eglot
+    (add-to-list 'eglot-server-programs
+                 '((neocaml-mode neocaml-interface-mode) . ("ocamllsp"))))
   :ensure t)
 
 (use-package eglot :ensure t)
 
 (use-package ocaml-eglot
-  :after tuareg
   :hook
-  (tuareg-mode . ocaml-eglot)
-  (ocaml-eglot . eglot-ensure)
+  (neocaml-base-mode . ocaml-eglot-mode)
+  (ocaml-eglot-mode . eglot-ensure)
   :ensure t)
 
 ;;;; Erlang
