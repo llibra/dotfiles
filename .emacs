@@ -658,6 +658,15 @@ _C-g_: quit
 
 (server-start)
 
+;;;; Browser
+
+(when-wsl
+  (use-package browse-url
+    :custom
+    (browse-url-browser-function #'browse-url-generic)
+    (browse-url-generic-program "rundll32.exe")
+    (browse-url-generic-args '("url.dll,FileProtocolHandler"))))
+
 ;;;; EasyPG
 
 (setq epa-pinentry-mode 'loopback
