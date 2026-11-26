@@ -209,6 +209,10 @@
         (alist-get 'empty-line alist)
         '(empty-line nil)))
 
+;;;; Icon
+
+(use-package nerd-icons :ensure t)
+
 ;;;; Mode Line
 
 (use-package moody
