@@ -483,6 +483,17 @@ _C-g_: quit
             (lambda ()
               (setq-local left-margin-width 3))))
 
+;;;; Nix
+
+(use-package nix-mode
+  :config
+  (with-eval-after-load 'eglot
+    (add-to-list 'eglot-server-programs
+                 '(nix-mode . ("nil"))))
+  :hook
+  (nix-mode . eglot-ensure)
+  :ensure t)
+
 ;;;; C
 
 (add-hook 'c-mode-hook
