@@ -121,7 +121,8 @@
       initial-scratch-message nil
       kill-whole-line t
       confirm-kill-emacs 'yes-or-no-p
-      x-select-enable-clipboard t)
+      x-select-enable-clipboard t
+      x-select-request-type '(UTF8_STRING text/plain\;charset=utf-8 COMPOUND_TEXT STRING))
 
 (setq-default indent-tabs-mode nil
               tab-width 8
