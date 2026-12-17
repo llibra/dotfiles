@@ -305,10 +305,12 @@
 
 ;;;; Theme
 
-(use-package creamsody-theme
+(use-package south-theme
+  :vc (:url "https://github.com/SophieBosio/south"
+       :rev :newest
+       :branch "main")
   :config
-  (load-theme 'creamsody t)
-  :ensure t)
+  (load-theme 'south t))
 
 ;;;; Shell
 
