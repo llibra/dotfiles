@@ -121,6 +121,7 @@
       initial-scratch-message nil
       kill-whole-line t
       confirm-kill-emacs 'yes-or-no-p
+      image-scaling-factor 1.0
       x-select-enable-clipboard t
       x-select-request-type '(UTF8_STRING text/plain\;charset=utf-8 COMPOUND_TEXT STRING))
 
