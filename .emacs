@@ -775,6 +775,11 @@ _C-g_: quit
   :ensure t
   :custom
   (agent-shell-inhibit-system-sleep nil)
+  (agent-shell-markdown-image-max-width 0.5)
+  (agent-shell-session-restore-verbosity 'full)
+  (agent-shell-openai-default-model-id "gpt-6.2-sol")
+  (agent-shell-openai-default-config-options
+   '(("reasoning_effort" . "medium")))
   :config
   (evil-define-key 'insert agent-shell-mode-map (kbd "RET") #'newline)
   (when-wsl
