@@ -173,6 +173,7 @@
   ;; Frame
   (setq default-frame-alist
         `((fullscreen . maximized)
+          (internal-border-width . 10)
           ,@default-frame-alist))
 
   (tool-bar-mode -1)
