@@ -208,7 +208,7 @@
   nil 8 '(top t))
 
 (dolist (bitmap '(continuation-left continuation-right empty-line))
-  (set-fringe-bitmap-face bitmap 'shadow))
+  (set-fringe-bitmap-face bitmap 'fringe))
 
 (let ((alist (default-value 'fringe-indicator-alist)))
   (setf (alist-get 'continuation alist)
